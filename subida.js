@@ -5,8 +5,9 @@
 
   const hud = slider.closest('.orbit-hud');
   const rail = document.getElementById('flight-rail');
+  const theme = document.querySelector('.flight-theme');
+  const themeButtons = [...(theme?.querySelectorAll('[data-sky-mode]') ?? [])];
   const knob = document.getElementById('flight-knob');
-  const destination = document.getElementById('flight-destination');
   const wake = document.getElementById('orbit-wake');
   const loop = document.querySelector('.orbit-guide');
   const meteors = document.querySelector('.sky-meteors');
@@ -21,7 +22,6 @@
     const t = clamp((value - from) / (to - from));
     return t * t * (3 - 2 * t);
   };
-  const wrap = angle => Math.atan2(Math.sin(angle), Math.cos(angle));
   const atOrbit = angle => {
     const index = ((angle / turn % 1 + 1) % 1) * samples;
     const i = Math.floor(index), mix = index - i;
@@ -31,7 +31,7 @@
   const distance2 = (x, y) => (x.x - y.x) ** 2 + (x.y - y.y) ** 2;
   let current = 0, angle = 0, orbiting = false;
   // Distance travelled, not direction: both ways around the ribbon carry you outward.
-  let journey = 0, lastOrbitAngle = 0, announcedStage = '';
+  let journey = 0, lastOrbitAngle = 0, announcedStage = '', themeMode, themeTimer;
   const cosmicStages = ['Lua', 'Sistema Solar', 'Espaço galáctico', 'Via Láctea', 'Andrômeda', 'Além de Andrômeda'];
   const stops = [.45, 1.45, 2.55, 3.8, 5.2];
   function updateJourney(inOrbit, countTravel) {
@@ -89,8 +89,6 @@
     hud.dataset.orbiting = String(inOrbit);
 
     knob.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ')');
-    const shift = ease(q, .88, 1);
-    destination.setAttribute('transform', 'translate(' + (377 + shift * 51.91) + ' ' + (65 - shift * 14.88) + ')');
     rail.setAttribute('stroke-dasharray', (length * q) + ' ' + length);
     slider.setAttribute('aria-valuenow', Math.round(q * 100));
     if (stage !== announcedStage) {
@@ -102,7 +100,15 @@
       const trace = Array.from({length: 13}, (_, i) => atOrbit(angle - direction * .58 * (1 - i / 12)));
       wake.setAttribute('d', trace.map((p, i) => (i ? 'L' : 'M') + p.x + ' ' + p.y).join(' '));
     }
-    sky.classList.toggle('sky-night', q >= .405);
+    const nightTheme = q >= .405;
+    sky.classList.toggle('sky-night', nightTheme);
+    const nextMode = nightTheme ? 'dark' : 'light';
+    if (theme && themeMode !== nextMode) {
+      theme.dataset.mode = themeMode = nextMode;
+      for (const control of themeButtons) {
+        control.setAttribute('aria-pressed', String(control.dataset.skyMode === nextMode));
+      }
+    }
     const dusk = ease(q, .05, .53), night = ease(q, .25, .76);
     const above = ease(q, .14, .9), moon = ease(q, .59, 1);
     const skyAngle = reduced.matches ? 0 : angle;
@@ -129,6 +135,8 @@
       '--stars-near-y': ((q * 34 + (drift * 146 - skyAngle * 3.1)) % 630) + 'px',
       '--moon-opacity': moon * (1 - solar),
       '--cosmos-solar': solar * (1 - galaxy),
+      '--sun-glow': solar * (1 - galaxy) * .38,
+      '--sun-x': (reduced.matches ? 72 : 55 + point.x * .055) + '%',
       '--cosmos-galaxy': galaxy * (1 - milky),
       '--cosmos-milky': milky * (1 - andromeda),
       '--cosmos-andromeda': andromeda * (1 - beyond),
@@ -150,40 +158,56 @@
     }
   }
 
-  function seek(e, countTravel = true) {
+  function seek(e, pointerStart = false) {
     const matrix = slider.getScreenCTM();
     if (!matrix) return;
     const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
     let best = 0, nearest = Infinity;
-    for (let i = 0; i < points.length; i++) {
-      const d = distance2(pos, points[i]);
-      if (d < nearest) { nearest = d; best = i; }
+    if (!orbiting || pointerStart && e.target.id === 'flight-hit') {
+      for (let i = 0; i < points.length; i++) {
+        const d = distance2(pos, points[i]);
+        if (d < nearest) { nearest = d; best = i; }
+      }
     }
     const q = best / 320;
-    // At the crossing, compare proximity along the curve as well as on screen.
-    // This keeps the grip on the current branch instead of jumping to the other lobe.
-    let step = 0, ringDistance = Infinity, score = Infinity;
-    for (let i = 0; i < samples; i++) {
-      const delta = wrap(i * turn / samples - angle);
-      const d = distance2(pos, loopPoints[i]);
-      const cost = d + (delta * (orbiting ? 10 : 4)) ** 2;
-      if (cost < score) { score = cost; step = delta; ringDistance = d; }
+    // Leaving the loop requires a NEW gesture on the lower trail. A slip
+    // mid-drag never drops the sky back to the Moon.
+    if (orbiting && pointerStart) {
+      if (e.target.id === 'flight-hit' && q < .72 && nearest < 23 ** 2) draw(q);
+      return;
     }
-    const backOnTrail = q < .93 && nearest < 17 ** 2 && nearest * 1.55 < ringDistance;
-    const joinsOrbit = current >= .9 && ringDistance <= 18 ** 2 &&
-      (e.target.id === 'orbit-hit' || ringDistance <= nearest + 10 || (current === 1 && q > .98));
-    if ((orbiting && !backOnTrail && ringDistance <= 42 ** 2) || joinsOrbit) {
-      const delta = step;
-      const dt = Math.max(10, e.timeStamp - lastSample);
-      if (Math.abs(delta) > .002) velocity = clamp(delta / dt, -.004, .004);
-      angle += delta;
-      lastSample = e.timeStamp;
-      draw(1, true, countTravel);
-    } else if (!orbiting || backOnTrail) {
-      velocity = 0;
-      lastSample = e.timeStamp;
-      draw(q);
+    if (orbiting || current >= .89) {
+      const index = Math.round(angle * samples / turn);
+      const span = orbiting ? 45 : 35;
+      let step = 0, distance = Infinity, score = Infinity;
+      // Project on nearby segments rather than snapping to one sampled dot.
+      // At the crossover this excludes the other branch a half turn away.
+      for (let j = index - span; j <= index + span; j++) {
+        const i = ((j % samples) + samples) % samples;
+        const a = loopPoints[i], b = loopPoints[(i + 1) % samples];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const mix = clamp(((pos.x - a.x) * dx + (pos.y - a.y) * dy) / (dx * dx + dy * dy || 1));
+        const d = distance2(pos, {x: a.x + dx * mix, y: a.y + dy * mix});
+        const delta = (j + mix) * turn / samples - angle;
+        const cost = d + (delta * 9) ** 2;
+        if (cost < score) { score = cost; step = delta; distance = d; }
+      }
+      const join = !orbiting && distance <= 23 ** 2 &&
+        (e.target.id === 'orbit-hit' || q > .97 || distance + 24 < nearest);
+      if (join || orbiting && distance <= 49 ** 2) {
+        const delta = Math.abs(step) > .006 ? step : 0;
+        const dt = Math.max(12, e.timeStamp - lastSample);
+        velocity = delta ? clamp(delta / dt, -.004, .004) : 0;
+        angle += delta;
+        lastSample = e.timeStamp;
+        draw(1, true, !pointerStart);
+        return;
+      }
+      if (orbiting) { velocity = 0; lastSample = e.timeStamp; return; }
     }
+    velocity = 0;
+    lastSample = e.timeStamp;
+    draw(q);
   }
 
   function discardFrames() {
@@ -216,7 +240,7 @@
     traceActive(true);
     slider.focus({preventScroll: true});
     slider.setPointerCapture(active);
-    seek(e, false);
+    seek(e, true);
   });
 
   slider.addEventListener('pointermove', e => {
@@ -250,7 +274,7 @@
       velocity = .001;
       angle += Math.PI / 6;
       draw(1, true);
-    } else if (prev && orbiting && (angle < -.22 || angle > Math.PI / 6 + .01)) {
+    } else if (prev && orbiting) {
       velocity = -.001;
       angle -= Math.PI / 6;
       draw(1, true);
@@ -262,6 +286,28 @@
     traceActive(orbiting);
     if (orbiting) traceTimer = setTimeout(() => traceActive(false), 220);
   });
+
+  for (const control of themeButtons) {
+    control.addEventListener('click', () => {
+      discardFrames();
+      if (active !== null && slider.hasPointerCapture(active)) slider.releasePointerCapture(active);
+      active = null;
+      velocity = 0;
+      traceActive(false);
+      clearTimeout(themeTimer);
+      if (!reduced.matches) {
+        sky.classList.add('sky-mode-changing');
+        themeTimer = setTimeout(() => sky.classList.remove('sky-mode-changing'), 550);
+      }
+      if (control.dataset.skyMode === 'dark') {
+        angle = turn * .155;
+        journey = 2.04;
+        draw(1, true, false);
+      } else {
+        draw(0);
+      }
+    });
+  }
 
   reduced.addEventListener('change', () => {
     discardFrames();

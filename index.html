@@ -1,9 +1,9 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfólio de Guilherme Lebedenco: marketing, campanhas digitais e projetos próprios de software."><meta name="color-scheme" content="light"><title>Guigas Lab | Guilherme Lebedenco</title><link rel="stylesheet" href="style.css?v=orbita-pintada"></head><body><div class="site-atmosphere" aria-hidden="true"><div class="sky-dusk"></div><div class="sky-space"></div><div class="sky-clouds"></div><div class="sky-stars"></div><div class="sky-cosmos"><div class="cosmos-layer cosmos-solar"><img class="cosmos-planet cosmos-earth" src="orbita-terra.webp" alt="" decoding="async"><img class="cosmos-planet cosmos-jupiter" src="orbita-jupiter.webp" alt="" decoding="async"><img class="cosmos-planet cosmos-saturn" src="orbita-saturno.webp" alt="" decoding="async"></div><div class="cosmos-layer cosmos-galaxy"></div><div class="cosmos-layer cosmos-milky"></div><div class="cosmos-layer cosmos-andromeda"></div><div class="cosmos-layer cosmos-beyond"></div></div><div class="sky-meteors" aria-hidden="true"></div><div class="sky-moon"><img src="lua-pintada.webp" width="720" height="710" alt=""></div></div>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Portfólio de Guilherme Lebedenco: marketing, campanhas digitais e projetos próprios de software."><meta name="color-scheme" content="light"><title>Guigas Lab | Guilherme Lebedenco</title><link rel="stylesheet" href="style.css?v=modo-do-ceu"></head><body><div class="site-atmosphere" aria-hidden="true"><div class="sky-dusk"></div><div class="sky-space"></div><div class="sky-clouds"></div><div class="sky-stars"></div><div class="sky-cosmos"><div class="cosmos-layer cosmos-solar"><img class="cosmos-planet cosmos-earth" src="orbita-terra.webp" alt="" decoding="async"><img class="cosmos-planet cosmos-jupiter" src="orbita-jupiter.webp" alt="" decoding="async"><img class="cosmos-planet cosmos-saturn" src="orbita-saturno.webp" alt="" decoding="async"></div><div class="cosmos-layer cosmos-galaxy"></div><div class="cosmos-layer cosmos-milky"></div><div class="cosmos-layer cosmos-andromeda"></div><div class="cosmos-layer cosmos-beyond"></div></div><div class="sky-meteors" aria-hidden="true"></div><div class="sky-moon"><img src="lua-pintada.webp" width="720" height="710" alt=""></div></div>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header id="inicio"><nav aria-label="Navegação principal"><a class="wordmark" href="#inicio"><span aria-hidden="true">G</span> Guigas Lab</a><div><a href="#marketing">Marketing</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a></div></nav></header>
 <main id="conteudo">
 <section class="hero"><p class="eyebrow">GUILHERME LEBEDENCO · PORTFÓLIO</p><h1>marketing visual,<br><span>sensação no toque<br class="title-break"> do deslize ao infinito</span></h1><p class="lede">Especialista em marketing visual há mais de 10 anos.</p><div class="actions"><a class="pill" href="#marketing">Ver meu trabalho</a><a class="pill outline" href="#projetos">Ver os apps</a></div><div class="symbol" aria-hidden="true"><div class="base"></div><div class="tile tile-a"><span>G</span></div><div class="tile tile-b"><span>Lab</span></div></div><div class="orbit-hud" data-at-start="true">
-  <span class="sr-only" id="flight-help">Arraste ou use as setas para subir das nuvens até a Lua. Na Lua, continue pelo laço do infinito para viajar pelo espaço. Use a tecla Início para voltar às nuvens.</span>
+  <span class="sr-only" id="flight-help">Arraste ou use as setas para subir das nuvens até a Lua. Na Lua, continue pelo laço do infinito para viajar pelo espaço. Para descer, toque na parte baixa da trilha ou use a tecla Início.</span>
   <svg id="flight-path" viewBox="0 0 480 208" role="slider" tabindex="0" aria-label="Das nuvens ao espaço" aria-describedby="flight-help" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Nuvens" aria-orientation="horizontal">
     <path class="flight-track" d="M26 183 C39 155 66 160 111 165 C185 174 253 176 312 155 C343 141 369 121 374 97 C377 83 377 74 377 65"/>
     <path id="flight-rail" d="M26 183 C39 155 66 160 111 165 C185 174 253 176 312 155 C343 141 369 121 374 97 C377 83 377 74 377 65"/>
@@ -13,9 +13,16 @@
       <path id="orbit-hit" d="M377.00 65.00 C390.30 42.46 398.66 17.18 423.25 19.49 C458.55 22.89 466.14 60.24 444.59 75.79 C423.04 91.33 399.54 78.30 377.00 65.00 C354.74 52.66 334.67 40.73 315.73 54.48 C293.49 71.26 306.43 101.88 330.34 105.43 C353.96 108.02 364.66 87.26 377.00 65.00 Z"/>
       <path id="orbit-wake"/>
     </g>
-    <g id="flight-destination" class="flight-destination" transform="translate(377 65)" aria-hidden="true"><circle r="15"/><path d="M3-7A8 8 0 1 0 8 4a7 7 0 0 1-5-11Z"/></g>
+    <g class="flight-labels" aria-hidden="true">
+      <text class="flight-label-you" x="55" y="190">você</text>
+      <text class="flight-label-infinite" x="455" y="13" text-anchor="end">infinito</text>
+    </g>
     <g id="flight-knob" transform="translate(26 183)" aria-hidden="true"><circle r="23" fill="transparent"/><circle r="18" class="orb-pulse orb-pulse-outer"/><circle r="18" class="orb-pulse orb-pulse-inner"/><circle r="18" class="orb-halo"/><circle r="12" class="orb-ring"/><circle r="5" class="orb-center"/></g>
   </svg>
+  <div class="flight-theme" role="group" aria-label="Modo do céu" data-mode="light">
+    <button type="button" data-sky-mode="light" aria-pressed="true">Claro</button>
+    <button type="button" data-sky-mode="dark" aria-pressed="false">Escuro</button>
+  </div>
 </div></section>
 <section id="marketing" class="section showcase">
 <div class="intro"><p class="eyebrow">MARKETING VISUAL</p><h2>A experiência começa no primeiro olhar.</h2><p><strong>De um aplicativo a uma peça, a entrega obrigatória é a experiência.</strong> Se a pessoa precisa adivinhar onde tocar num app ou caçar o preço numa peça, meu trabalho ainda não acabou.</p></div>
@@ -79,7 +86,7 @@
     </div>
     <figure class="lab-player-capture">
       <img src="hemplayer-fila-exemplo.webp" width="468" height="593" alt="Interface do HEMPLAYER com espectro verde, controles de áudio e uma fila de músicas de exemplo." loading="lazy" decoding="async">
-      <figcaption>Interface do player · fila de exemplo</figcaption>
+      <figcaption>Interface do player</figcaption>
     </figure>
   </article>
   <article class="lab-case lab-case-weather" id="firewatch-prudente" aria-labelledby="firewatch-title">
@@ -120,6 +127,7 @@
         <label class="sr-only" for="firewatch-clock">Percorra o dia</label>
         <div class="firewatch-rail">
           <input type="range" id="firewatch-clock" min="0" max="3" step="1" value="1" aria-valuetext="Dia: Céu aberto">
+          <span class="firewatch-pulse-track" aria-hidden="true"><span class="firewatch-pulse"></span></span>
           <span class="firewatch-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="21" height="21" focusable="false"><path d="M9 13.5V5a1.5 1.5 0 1 1 3 0v6a1.5 1.5 0 0 1 3 .1 1.5 1.5 0 0 1 2.9.6 1.5 1.5 0 0 1 2.6 1.1V16a6 6 0 0 1-6 6h-1.3c-2 0-3.3-.8-4.6-2.5l-4-5.1a1.6 1.6 0 0 1 2.5-2L9 14.8" fill="currentColor" stroke="var(--fw-ring)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
@@ -269,4 +277,4 @@
 <footer><span>Guigas Lab · Desenvolvido por Guigas</span><a href="#inicio">Voltar ao topo</a></footer><dialog id="demo-lightbox" aria-labelledby="demo-lightbox-title">
   <div class="lightbox-head"><h2 id="demo-lightbox-title">Interface</h2><form method="dialog"><button type="submit" autofocus>Fechar</button></form></div>
   <img id="demo-lightbox-image" alt="">
-</dialog><script src="subida.js?v=orbita-pintada" defer></script><script src="vitrine.js?v=firewatch-gesto" defer></script></body></html>
+</dialog><script src="subida.js?v=modo-do-ceu" defer></script><script src="vitrine.js?v=firewatch-pulso" defer></script></body></html>

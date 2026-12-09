@@ -69,7 +69,7 @@
   function syncTimeline(radio) {
     const hour = Number(radio.dataset.hour);
     clock.value = String(hour);
-    clock.style.setProperty('--firewatch-progress', (hour * 100 / 3) + '%');
+    timeline.style.setProperty('--firewatch-progress', (hour * 100 / 3) + '%');
     const scene = radio.dataset.sceneName;
     clock.setAttribute('aria-valuetext', scene === hours[hour] ? scene : hours[hour] + ': ' + scene);
   }

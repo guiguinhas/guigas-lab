@@ -166,14 +166,14 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 /* A quiet double pulse marks the starting point; never competes with the sky. */
 .orb-pulse{fill:none;stroke:currentColor;stroke-width:1.25;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
- .orbit-hud[data-at-start=true] .orb-pulse-outer{animation:orbit-ring 1.55s cubic-bezier(.18,.52,.38,1) .22s 2 both}
- .orbit-hud[data-at-start=true] .orb-pulse-inner{animation:orbit-ring 1.55s cubic-bezier(.18,.52,.38,1) .58s 2 both}
+ .orbit-hud:not([data-tracing=true]) .orb-pulse-outer{animation:orbit-ring 3.25s cubic-bezier(.18,.52,.38,1) .15s infinite both}
+ .orbit-hud:not([data-tracing=true]) .orb-pulse-inner{animation:orbit-ring 3.25s cubic-bezier(.18,.52,.38,1) .52s infinite both}
 }
 @keyframes orbit-ring{
  0%{opacity:0;transform:scale(.74)}
- 19%{opacity:.64}
- 60%{opacity:.28}
- 100%{opacity:0;transform:scale(1.65)}
+ 14%{opacity:.57}
+ 43%{opacity:.24}
+ 66%,100%{opacity:0;transform:scale(1.62)}
 }
 @media(max-width:490px){.orb-pulse{r:21}}
 /* Keyboard focus follows the thumb instead of drawing a frame around the trail. */
@@ -266,7 +266,7 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .orbit-guide{stroke-width:1.1;stroke-opacity:.42;stroke-dasharray:2 4}
 #orbit-wake{stroke-width:2.4;stroke-opacity:.78;stroke-linecap:round;opacity:0}
 .orbit-hud[data-orbiting=true] #orbit-wake{opacity:1}
-#orbit-hit{fill:none;stroke:transparent;stroke-width:28;pointer-events:none;cursor:grab}
+#orbit-hit{fill:none;stroke:transparent;stroke-width:40;pointer-events:none;cursor:grab}
 .orbit-hud[data-orbit-ready=true] #orbit-hit{pointer-events:stroke}
 .sky-stars{background-position:var(--stars-x,0px) var(--stars-y,0px)}
 .sky-moon{transform:translate(var(--moon-orbit-x,0px),var(--moon-shift,0px))}
@@ -302,8 +302,17 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .lab-player-capture{width:min(100%,265px);justify-self:center;margin:0}
 .lab-player-capture img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 15px 36px #0005}
 .lab-player-capture figcaption,.lab-sample-caption{margin:.6rem 0 0;font-size:.78rem;color:#c8d9d7}
-.lab-case.lab-case-player{background:#0c1113;border-color:#ffffff20}
-.lab-case-player .lab-case-copy .eyebrow{color:#d9e2e4}
+.lab-case.lab-case-player{
+ background:linear-gradient(148deg,#111d16 0%,#0c1510 56%,#0a100d 100%);
+ border-color:#365743;
+ box-shadow:inset 0 1px #7de9ad1c;
+ backdrop-filter:none;
+}
+.lab-case-player .lab-case-copy .eyebrow{color:#b9d9c4;display:flex;align-items:center;gap:.58rem}
+.lab-case-player .lab-case-copy .eyebrow::before{content:"";width:18px;height:1px;border-radius:2px;background:#6ad29a;flex:none}
+.lab-case-player .lab-player-capture img{outline:1px solid #6ad29a38;outline-offset:0}
+.lab-case-player .lab-player-capture figcaption{color:#b6cbbd}
+.lab-case-player .lab-player-capture figcaption::before{content:"";display:inline-block;width:5px;height:5px;margin-right:.48rem;border-radius:50%;background:#6ad29a;vertical-align:.14em}
 .lab-case-player #hemplayer-title{width:clamp(146px,18vw,220px);max-width:100%;margin:0 0 .65rem}
 .hemplayer-brand{display:block;width:100%;height:auto;mix-blend-mode:screen}
 
@@ -450,13 +459,7 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 @media(prefers-reduced-motion:no-preference){
  .orbit-hud[data-orbiting=true] #orbit-wake{opacity:0;transition:opacity .65s ease-out}
  .orbit-hud[data-orbiting=true][data-tracing=true] #orbit-wake{opacity:1;transition:none}
- .orbit-hud[data-orbiting=true]:not([data-tracing=true]) .orb-pulse-outer{animation:lunar-breath 4.8s ease-in-out infinite}
 }
-@keyframes lunar-breath{
- 0%,100%{opacity:.09;transform:scale(.92)}
- 50%{opacity:.33;transform:scale(1.34)}
-}
-
 .sky-meteors{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .sky-meteor{position:absolute;left:clamp(.7rem,10vw,11rem);top:25%;width:clamp(32px,6vw,92px);height:1px;border-radius:1px;background:linear-gradient(90deg,transparent,#c5dcf780 72%,#e9f5ff);opacity:0;animation:sky-streak 1.7s ease-out both}
 .sky-meteor[data-alt=true]{left:14%;top:45%;width:clamp(24px,4.5vw,72px);animation-duration:1.48s}
@@ -567,3 +570,45 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
  radial-gradient(ellipse 21px 7px at 78% 73%,#f1cce76e, #d493b634 48%, transparent 85%) 120px var(--cosmos-flow,0px) / 830px 660px repeat}
 @media(max-width:670px){.cosmos-earth{left:6%;top:15%}.cosmos-jupiter{right:5%;top:13%;opacity:.77}.cosmos-saturn{right:6%;top:43%;opacity:.78}.cosmos-andromeda{background-size:160vw auto;background-position:71% 11%}}
 @media(prefers-reduced-motion:reduce){.cosmos-layer,.cosmos-planet{transform:none;transition:none}}
+
+
+/* The trail is the signature; its two labels stay quiet. */
+.flight-labels{fill:currentColor;pointer-events:none;font:500 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.065em}
+.flight-label-you{opacity:0;transition:opacity .2s ease}
+.orbit-hud[data-at-start=true] .flight-label-you{opacity:.78}
+.flight-label-infinite{opacity:.7}
+@media(max-width:670px){.flight-labels{font-size:14px;letter-spacing:.045em}}
+.sky-cosmos::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 50% at var(--sun-x,72%) 22%,#e7a56e70,transparent 82%);opacity:var(--sun-glow,0);transition:opacity .24s ease-out}
+.sky-night header,.sky-night #sobre.about,.sky-night .workflow article{border-top-color:color-mix(in srgb,#9cc2ed33,#f1b57b calc(var(--sun-glow,0) * 55%))}
+@media(prefers-reduced-motion:reduce){.flight-label-you,.sky-cosmos::after{transition:none}}
+
+
+/* Quiet twin rings on the native Firewatch thumb. The overlay never takes input. */
+.firewatch-pulse-track{position:absolute;inset:0 5.5px;pointer-events:none}
+.firewatch-pulse{position:absolute;top:50%;left:var(--firewatch-progress,33.333%);width:11px;height:11px;transform:translate(-50%,-50%);color:var(--fw-fill)}
+.firewatch-pulse::before,.firewatch-pulse::after{content:"";position:absolute;inset:0;border:1px solid currentColor;border-radius:50%;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .firewatch-pulse::before{animation:firewatch-ring 3s ease-out .16s infinite both}
+ .firewatch-pulse::after{animation:firewatch-ring 3s ease-out .48s infinite both}
+ .is-demonstrating .firewatch-pulse,.firewatch-rail:has(input:active) .firewatch-pulse{opacity:0}
+}
+@keyframes firewatch-ring{
+ 0%{opacity:0;transform:scale(.92)}
+ 12%{opacity:.56}
+ 39%{opacity:.23}
+ 64%,100%{opacity:0;transform:scale(2.2)}
+}
+
+
+/* Two destinations, one small switch. Dragging the sky keeps its state in sync. */
+.flight-theme{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:148px;max-width:100%;margin:.5rem auto 0;padding:2px;border:1px solid #426b8637;border-radius:999px;color:#254a63;background:#e5f2fa8c;box-shadow:inset 0 1px #ffffff72}
+.flight-theme::before{content:"";position:absolute;z-index:-1;top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2);border-radius:999px;background:#fff;box-shadow:0 1px 5px #183b551c;transition:transform .25s cubic-bezier(.23,.7,.34,1),background-color .25s ease}
+.flight-theme[data-mode=dark]::before{transform:translateX(100%)}
+.flight-theme button{min-height:40px;padding:0 .6rem;border:0;border-radius:999px;background:none;color:inherit;font:500 .79rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.02em;cursor:pointer}
+.flight-theme button[aria-pressed=true]{font-weight:650;color:#173e5a}
+.flight-theme button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.sky-night .flight-theme{color:#c8d9ea;border-color:#bedaff38;background:#0b192eb5;box-shadow:inset 0 1px #cde6ff15}
+.sky-night .flight-theme::before{background:#294562;box-shadow:0 1px 6px #0004}
+.sky-night .flight-theme button[aria-pressed=true]{color:#f0f7ff}
+.sky-mode-changing :is(.sky-dusk,.sky-clouds,.sky-space,.sky-stars,.sky-moon){transition:opacity .46s ease,transform .46s cubic-bezier(.22,.65,.3,1)}
+@media(prefers-reduced-motion:reduce){.flight-theme::before,.sky-mode-changing :is(.sky-dusk,.sky-clouds,.sky-space,.sky-stars,.sky-moon){transition:none}}
