@@ -362,3 +362,33 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .about-copy>p:not(.eyebrow){margin:0 0 .75rem}
 .about-copy>p:last-child{margin-bottom:0}
 @media(max-width:740px){.about-profile{grid-template-columns:minmax(0,1fr);justify-items:stretch}.about-identity h2{text-wrap:balance}}
+
+/* Prévia: traço contínuo, sem legenda visível. */
+.orbit-hud .orbit-guide{stroke-width:2;stroke-opacity:.62;stroke-dasharray:none;stroke-linecap:round}
+
+#projetos .projects-authorship{max-width:54ch;margin:.8rem auto 0}
+#projetos .app-credit{margin:.45rem 0 .85rem;font-size:.81rem;line-height:1.45;font-weight:600}
+
+/* Wider gesture on desktop; keep the full touch area on narrow screens. */
+.orbit-hud{width:min(100%,720px)}
+@media(min-width:760px){.hero:has(.orbit-hud){padding-bottom:clamp(1.75rem,4vw,3.25rem)}}
+@media(prefers-reduced-motion:no-preference){
+ .orbit-hud[data-orbiting=true] #orbit-wake{opacity:0;transition:opacity .65s ease-out}
+ .orbit-hud[data-orbiting=true][data-tracing=true] #orbit-wake{opacity:1;transition:none}
+ .orbit-hud[data-orbiting=true]:not([data-tracing=true]) .orb-pulse-outer{animation:lunar-breath 4.8s ease-in-out infinite}
+}
+@keyframes lunar-breath{
+ 0%,100%{opacity:.09;transform:scale(.92)}
+ 50%{opacity:.33;transform:scale(1.34)}
+}
+
+.sky-meteors{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky-meteor{position:absolute;left:clamp(.7rem,10vw,11rem);top:25%;width:clamp(32px,6vw,92px);height:1px;border-radius:1px;background:linear-gradient(90deg,transparent,#c5dcf780 72%,#e9f5ff);opacity:0;animation:sky-streak 1.7s ease-out both}
+.sky-meteor[data-alt=true]{left:14%;top:45%;width:clamp(24px,4.5vw,72px);animation-duration:1.48s}
+@keyframes sky-streak{
+ 0%{opacity:0;transform:translate3d(-26px,-18px,0) rotate(29deg) scaleX(.48)}
+ 22%{opacity:.67}
+ 56%{opacity:.43}
+ 100%{opacity:0;transform:translate3d(clamp(118px,23vw,320px),clamp(60px,13vw,176px),0) rotate(29deg) scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){.sky-meteors{display:none}}
