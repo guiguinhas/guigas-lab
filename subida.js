@@ -30,6 +30,15 @@
   };
   const distance2 = (x, y) => (x.x - y.x) ** 2 + (x.y - y.y) ** 2;
   let current = 0, angle = 0, orbiting = false;
+  // Distance travelled, not direction: both ways around the ribbon carry you outward.
+  let journey = 0, lastOrbitAngle = 0, announcedStage = '';
+  const cosmicStages = ['Lua', 'Sistema Solar', 'Espaço galáctico', 'Via Láctea', 'Andrômeda', 'Além de Andrômeda'];
+  const stops = [.45, 1.45, 2.55, 3.8, 5.2];
+  function updateJourney(inOrbit, countTravel) {
+    if (!inOrbit) { journey = 0; lastOrbitAngle = 0; return; }
+    if (countTravel) journey += Math.min(.65, Math.abs(angle - lastOrbitAngle)) / turn;
+    lastOrbitAngle = angle;
+  }
   let active = null, frame = 0, glideFrame = 0, pending, velocity = 0, lastSample = 0, traceTimer = 0;
 
   function traceActive(on) {
@@ -66,14 +75,15 @@
     meteors.append(streak);
   }
 
-  function draw(value, inOrbit = false) {
+  function draw(value, inOrbit = false, countTravel = true) {
     const q = current = clamp(value);
     orbiting = inOrbit;
     if (!inOrbit) angle = 0;
+    updateJourney(inOrbit, countTravel);
     updateMeteors(inOrbit);
     const ready = q >= .9;
     const point = inOrbit ? atOrbit(angle) : points[Math.round(q * 320)];
-    const stage = inOrbit ? 'No laço do infinito' : q < .25 ? 'Nuvens' : q < .61 ? 'Entardecer' : q < .93 ? 'Noite' : 'Lua';
+    const stage = inOrbit ? cosmicStages[stops.filter(stop => journey >= stop).length] : q < .25 ? 'Nuvens' : q < .61 ? 'Entardecer' : q < .93 ? 'Noite' : 'Lua';
     hud.dataset.atStart = String(q === 0);
     hud.dataset.orbitReady = String(ready);
     hud.dataset.orbiting = String(inOrbit);
@@ -83,7 +93,10 @@
     destination.setAttribute('transform', 'translate(' + (377 + shift * 51.91) + ' ' + (65 - shift * 14.88) + ')');
     rail.setAttribute('stroke-dasharray', (length * q) + ' ' + length);
     slider.setAttribute('aria-valuenow', Math.round(q * 100));
-    slider.setAttribute('aria-valuetext', stage);
+    if (stage !== announcedStage) {
+      slider.setAttribute('aria-valuetext', stage);
+      announcedStage = stage;
+    }
     if (inOrbit) {
       const direction = velocity < 0 ? -1 : 1;
       const trace = Array.from({length: 13}, (_, i) => atOrbit(angle - direction * .58 * (1 - i / 12)));
@@ -93,6 +106,13 @@
     const dusk = ease(q, .05, .53), night = ease(q, .25, .76);
     const above = ease(q, .14, .9), moon = ease(q, .59, 1);
     const skyAngle = reduced.matches ? 0 : angle;
+    const drift = reduced.matches ? 0 : journey;
+    // Blend around shared waypoints so the next depth plane is already visible
+    // as the nearer scene leaves. Each plane drifts through at a different speed.
+    const cross = edge => ease(journey, Math.max(0, edge - .51), edge + .48);
+    const [solar, galaxy, milky, andromeda, beyond] = stops.map(cross);
+    const layerY = (center, speed) => (reduced.matches ? 0 :
+      clamp((journey - center) * speed, -155, 155)) + 'px';
     const layers = {
       '--orbit-visibility': .21 + .79 * ease(q, .86, 1),
       '--cloud-shift': (q * 48) + 'vh',
@@ -105,10 +125,24 @@
       '--stars-opacity': ease(q, .44, .93),
       '--stars-x': (q * 16 + Math.sin(skyAngle) * 10) + 'px',
       // The star texture tiles every 480px: wrapping the offset does not move the seam.
-      '--stars-y': ((q * 22 - skyAngle * 7.5) % 480) + 'px',
-      '--stars-near-y': ((q * 34 - skyAngle * 13.5) % 630) + 'px',
-      '--moon-opacity': moon,
-      '--moon-shift': ((1 - moon) * 125 + (1 - Math.cos(skyAngle)) * 3) + 'px',
+      '--stars-y': ((q * 22 + (drift * 82 - skyAngle * 1.8)) % 480) + 'px',
+      '--stars-near-y': ((q * 34 + (drift * 146 - skyAngle * 3.1)) % 630) + 'px',
+      '--moon-opacity': moon * (1 - solar),
+      '--cosmos-solar': solar * (1 - galaxy),
+      '--cosmos-galaxy': galaxy * (1 - milky),
+      '--cosmos-milky': milky * (1 - andromeda),
+      '--cosmos-andromeda': andromeda * (1 - beyond),
+      '--cosmos-beyond': beyond,
+      '--solar-y': layerY(.92, 128),
+      '--galaxy-y': layerY(2.05, 87),
+      '--milky-y': layerY(3.15, 66),
+      '--andromeda-y': layerY(4.45, 54),
+      '--earth-drift': layerY(.86, 24),
+      '--jupiter-drift': layerY(.98, 48),
+      '--saturn-drift': layerY(1.1, 37),
+      '--cosmos-flow': ((drift * 110) % 660) + 'px',
+      '--cosmos-breathe': reduced.matches ? .6 : .59 + Math.sin(drift * .9) * .17,
+      '--moon-shift': ((1 - moon) * 125 + (1 - Math.cos(skyAngle)) * 3 + ease(drift, 0, .9) * 94) + 'px',
       '--moon-orbit-x': (Math.sin(skyAngle) * 10) + 'px'
     };
     for (const [key, val] of Object.entries(layers)) {
@@ -116,7 +150,7 @@
     }
   }
 
-  function seek(e) {
+  function seek(e, countTravel = true) {
     const matrix = slider.getScreenCTM();
     if (!matrix) return;
     const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
@@ -144,7 +178,7 @@
       if (Math.abs(delta) > .002) velocity = clamp(delta / dt, -.004, .004);
       angle += delta;
       lastSample = e.timeStamp;
-      draw(1, true);
+      draw(1, true, countTravel);
     } else if (!orbiting || backOnTrail) {
       velocity = 0;
       lastSample = e.timeStamp;
@@ -182,7 +216,7 @@
     traceActive(true);
     slider.focus({preventScroll: true});
     slider.setPointerCapture(active);
-    seek(e);
+    seek(e, false);
   });
 
   slider.addEventListener('pointermove', e => {

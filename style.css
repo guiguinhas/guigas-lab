@@ -530,10 +530,12 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 #sobre h2{color:#fff}
 #sobre .about-byline,#sobre .about-byline p,#sobre .about-copy>p{color:#f0eef0}
 #sobre .about-byline strong{color:#fff}
-.about-contact{display:flex;align-items:center;column-gap:.38rem;flex-wrap:wrap;margin-top:.25rem;color:#f0eef0;font-size:.9rem}
-.about-contact a{display:inline-flex;min-height:44px;max-width:100%;min-width:0;align-items:center;overflow-wrap:anywhere;color:#fff;font-size:inherit;font-weight:650;text-decoration:none}
-.about-contact a:hover{color:#f4d6bb}
-.about-contact a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+.about-identity{row-gap:0}
+.about-contact{grid-column:2;min-width:0;width:fit-content;max-width:100%;margin-top:1rem}
+.about-contact-label{display:block;color:#e5be9e;font-size:.72rem;font-weight:550;letter-spacing:.13em;line-height:1.2;text-transform:uppercase}
+.about-contact a{display:flex;min-height:44px;align-items:center;margin-top:-.12rem;max-width:100%;overflow-wrap:anywhere;color:#f1e8e1;font-size:.9rem;line-height:1.35;font-weight:450;text-decoration:none}
+.about-contact a:hover{color:#f8d9bc}
+.about-contact a:focus-visible{outline:2px solid #f8d9bc;outline-offset:3px;border-radius:3px}
 
 /* Accent belongs to the portfolio framing, not the Bionic interface capture. */
 .local-ai-case{
@@ -546,3 +548,22 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .local-ai-window{border-color:var(--local-edge);box-shadow:0 0 0 4px var(--local-ring),0 16px 35px #172d4426}
 .local-ai-tabs label:hover{background:var(--local-hover)}
 #bionic-primeira:checked~.local-ai-tabs [for="bionic-primeira"],#bionic-edicao:checked~.local-ai-tabs [for="bionic-edicao"]{background:var(--local-tab);color:var(--local-tab-ink);border-color:var(--local-edge)}
+
+/* Past the Moon only the atmosphere changes. The portfolio and its input stay put. */
+.sky-cosmos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cosmos-layer{position:absolute;inset:-12% -5% -24%;background-position:center;background-repeat:no-repeat;opacity:0;transform:translate3d(0,var(--layer-y,0px),0);transition:opacity .35s ease-out,transform .48s cubic-bezier(.22,.62,.34,1)}
+.cosmos-solar{--layer-y:var(--solar-y,0px);opacity:var(--cosmos-solar,0);background:radial-gradient(ellipse 55% 52% at 91% 27%,#63433948,transparent 84%)}
+.cosmos-planet{position:absolute;height:auto;max-width:none;transform:translate3d(0,var(--planet-y,0px),0);transition:transform .52s cubic-bezier(.22,.62,.34,1);pointer-events:none;user-select:none}
+.cosmos-earth{--planet-y:var(--earth-drift,0px);left:10%;top:21%;width:clamp(58px,10vw,142px);opacity:.83}
+.cosmos-jupiter{--planet-y:var(--jupiter-drift,0px);right:10%;top:16%;width:clamp(130px,24vw,370px);opacity:.9}
+.cosmos-saturn{--planet-y:var(--saturn-drift,0px);right:26%;top:39%;width:clamp(99px,17vw,252px);opacity:.78}
+.cosmos-galaxy{--layer-y:var(--galaxy-y,0px);opacity:var(--cosmos-galaxy,0);background-image:url("cosmos-nebulosa.svg");background-size:max(100%,850px) auto;background-position:58% 15%}
+.cosmos-milky{--layer-y:var(--milky-y,0px);opacity:var(--cosmos-milky,0);background-image:url("cosmos-via-lactea.svg");background-size:max(100%,850px) auto;background-position:60% 23%}
+.cosmos-andromeda{--layer-y:var(--andromeda-y,0px);opacity:var(--cosmos-andromeda,0);background-image:url("cosmos-andromeda.svg");background-size:min(75rem,112vw) auto;background-position:78% 4%}
+.cosmos-beyond{inset:0;transform:none;opacity:var(--cosmos-beyond,0);background:
+ radial-gradient(ellipse 55% 36% at 75% 27%,rgb(101 71 132 / calc(.27 * var(--cosmos-breathe,.6))),transparent),
+ radial-gradient(ellipse 57% 30% at 27% 68%,rgb(50 100 158 / calc(.27 * var(--cosmos-breathe,.6))),transparent),
+ radial-gradient(ellipse 34px 8px at 31% 24%,#c6d2f388, #9274b62c 49%, transparent 85%) 0 var(--cosmos-flow,0px) / 790px 660px repeat,
+ radial-gradient(ellipse 21px 7px at 78% 73%,#f1cce76e, #d493b634 48%, transparent 85%) 120px var(--cosmos-flow,0px) / 830px 660px repeat}
+@media(max-width:670px){.cosmos-earth{left:6%;top:15%}.cosmos-jupiter{right:5%;top:13%;opacity:.77}.cosmos-saturn{right:6%;top:43%;opacity:.78}.cosmos-andromeda{background-size:160vw auto;background-position:71% 11%}}
+@media(prefers-reduced-motion:reduce){.cosmos-layer,.cosmos-planet{transform:none;transition:none}}
