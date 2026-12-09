@@ -1089,7 +1089,7 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 #vagalume .vagalume-partners ul{max-inline-size:53rem;gap:.9rem .32rem}
 #vagalume .vag-partner{justify-items:center;text-align:center;text-wrap:balance;grid-template-rows:2.6rem minmax(2.35em,auto);row-gap:.42rem}
 #vagalume .vag-partner>span:first-child{justify-self:center}
-#vagalume .vag-partner>span:last-child{max-inline-size:100%;font-size:.66rem;line-height:1.18;color:#d3dccd}
+#vagalume .vag-partner>span:last-child{max-inline-size:100%;font-size:clamp(.69rem,1.05vw,.74rem);line-height:1.18;color:#d3dccd}
 @media(max-width:740px){
  #vagalume .vagalume-partners ul{max-inline-size:26rem;gap:.7rem .35rem}
 }
@@ -1165,6 +1165,27 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 @media(max-width:740px){
   #vagalume .vag-partner{--badge-size:2.6rem}
 }
-@media(min-width:850px){
+@media(min-width:1050px){
   #vagalume .vag-partner>span:last-child{max-inline-size:none;white-space:nowrap}
+}
+
+/* Each partner name follows the same quiet, vertical trail. */
+#vagalume {
+  --vag-trail-space: clamp(1rem, 2.8vw, 2rem);
+  padding-block-end: calc(clamp(1.45rem, 5vw, 3.8rem) - var(--vag-trail-space));
+}
+#vagalume .vag-partner {
+  row-gap: calc(.65rem + var(--vag-trail-space));
+}
+#vagalume .vag-partner>span:last-child {
+  position: relative;
+}
+#vagalume .vag-partner>span:last-child::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(50% - .5px);
+  inset-block-end: calc(100% + .35rem);
+  block-size: var(--vag-trail-space);
+  border-inline-start: 1px dotted #ccff0070;
+  pointer-events: none;
 }
