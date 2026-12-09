@@ -407,3 +407,11 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 /* This chapter sits directly on the atmosphere, not on a card. */
 .sky-night .lab-origins-intro{color:#f1f6ff}
 .sky-night .lab-origins-intro>p:last-child{color:#dceaff}
+
+.about-byline{margin-top:.7rem;color:#35465a;font-size:.85rem;line-height:1.4}
+.about-byline p{margin:0 0 .24rem}
+.about-byline p:last-child{margin-bottom:0}
+.sky-night .about-byline{color:#e2efff}
+
+#projetos > .lab-origins{margin-top:clamp(1.6rem,4vw,3rem)}
+#projetos > .lab-origins + .project-demos{margin-top:clamp(1.4rem,4vw,2.8rem)}
