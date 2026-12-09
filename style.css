@@ -538,6 +538,10 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .about-contact-label{display:block;color:#e5be9e;font-size:.72rem;font-weight:550;letter-spacing:.13em;line-height:1.2;text-transform:uppercase}
 .about-contact a{display:flex;min-height:44px;align-items:center;margin-top:-.12rem;max-width:100%;overflow-wrap:anywhere;color:#f1e8e1;font-size:.9rem;line-height:1.35;font-weight:450;text-decoration:none}
 .about-contact a:hover{color:#f8d9bc}
+.about .about-specialty{color:#f8d9bc;font-weight:600}
+.about-contact .about-resume{width:fit-content;gap:.55rem;color:#f8d9bc;font-weight:600}
+.about-contact .about-resume:hover{color:#fff}
+.about-resume-format{font-size:.75rem;letter-spacing:.06em;font-weight:500;opacity:.82}
 .about-contact a:focus-visible{outline:2px solid #f8d9bc;outline-offset:3px;border-radius:3px}
 
 /* Accent belongs to the portfolio framing, not the Bionic interface capture. */
@@ -612,3 +616,154 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .sky-night .flight-theme button[aria-pressed=true]{color:#f0f7ff}
 .sky-mode-changing :is(.sky-dusk,.sky-clouds,.sky-space,.sky-stars,.sky-moon){transition:opacity .46s ease,transform .46s cubic-bezier(.22,.65,.3,1)}
 @media(prefers-reduced-motion:reduce){.flight-theme::before,.sky-mode-changing :is(.sky-dusk,.sky-clouds,.sky-space,.sky-stars,.sky-moon){transition:none}}
+
+/* Rio Branco */
+.studio-case.studio-riobranco{grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);background:#0e1725;color:#f6f8fc;border-color:#34445f}
+.studio-riobranco .studio-copy .eyebrow{color:#a9c7f8}
+.studio-riobranco .studio-copy h3{color:#f6f8fc}
+.studio-riobranco .studio-copy p:not(.eyebrow){color:#d8e0ed}
+.rio-brand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-width:0;margin:0;border:1px solid #364966;border-radius:17px;overflow:hidden;background:#121c2a}
+.rio-brand-emblem{display:grid;place-items:center;align-self:stretch;padding:clamp(.8rem,2.5vw,2rem);background:radial-gradient(circle at 50% 46%,#234e8c 0%,#162b49 56%,#121c2a 100%)}
+.rio-brand-mark{display:block;width:min(100%,9.5rem);height:auto;border-radius:50%;box-shadow:0 0 0 1px #b9d5ff40,0 .6rem 1.3rem #060d1980}
+.rio-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .5rem;padding:clamp(.65rem,2vw,1.4rem);margin:0;border-inline-start:1px solid #364966;list-style:none}
+.rio-highlights li{display:grid;justify-items:center;gap:.45rem;min-width:0;text-align:center;color:#e4edf9;font-size:.875rem;line-height:1.2;overflow-wrap:anywhere}
+.rio-highlights img{width:min(100%,3.4rem);height:auto;border-radius:50%}
+@media(max-width:800px){.studio-case.studio-riobranco{grid-template-columns:1fr}}
+@media(max-width:490px){.rio-brand{grid-template-columns:1fr}.rio-brand-emblem{padding:1.2rem}.rio-brand-mark{width:min(7rem,75%)}.rio-highlights{border-inline-start:0;border-top:1px solid #364966;grid-template-columns:repeat(2,minmax(0,1fr));padding:.9rem}}
+
+/* Kairós */
+.studio-case.studio-kairos{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:#f6eff4;border-color:#d6c4dd;color:#30203a}
+.studio-kairos .studio-copy .eyebrow{color:#63377f}
+.studio-kairos .studio-copy h3{color:#30203a}
+.studio-kairos .studio-copy p:not(.eyebrow){color:#4b3856}
+.kairos-pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,1.2vw,.8rem);min-width:0;align-items:start}
+.kairos-pieces figure{margin:0;border:1px solid #d6c4dd;border-radius:10px;overflow:hidden;background:#faf4ee}
+.kairos-pieces img{width:100%;height:auto;display:block}
+@media(max-width:800px){.studio-case.studio-kairos{grid-template-columns:1fr}}
+@media(max-width:420px){.kairos-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Abiclin */
+.studio-case.studio-abiclin{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:#eaf2fa;border-color:#c2d4e7;color:#17304e}
+.studio-abiclin .studio-copy .eyebrow{color:#244f7e}
+.studio-abiclin .studio-copy h3{color:#112a44}
+.studio-abiclin .studio-copy p:not(.eyebrow){color:#304c68}
+.abiclin-brand{display:flex;align-items:center;justify-content:center;min-width:0;gap:clamp(.7rem,2vw,1.6rem);margin:0;padding:clamp(1rem,2.5vw,1.7rem);background:#101923;border:1px solid #223a57;border-radius:16px}
+.abiclin-mark{display:block;width:clamp(4.75rem,9vw,7.5rem);height:auto;border-radius:50%}
+.abiclin-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;min-width:0;margin:0;padding:0;list-style:none}
+.abiclin-covers li{display:grid;justify-items:center;align-content:start;gap:.45rem;text-align:center;color:#e5f0fc;font-size:.875rem;line-height:1.2}
+.abiclin-covers img{width:min(100%,3.2rem);height:auto;border-radius:50%}
+@media(max-width:800px){.studio-case.studio-abiclin{grid-template-columns:1fr}}
+@media(max-width:460px){.abiclin-brand{flex-direction:column}.abiclin-covers{width:100%}}
+
+.abiclin-gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:.65rem;align-items:stretch;min-width:0}
+.abiclin-gallery .abiclin-brand{flex-direction:column;gap:.9rem;padding:clamp(.7rem,1.7vw,1.25rem)}
+.abiclin-covers{width:100%}
+.abiclin-piece{margin:0;overflow:hidden;border-radius:13px;background:#0f2f67;align-self:center}
+.abiclin-piece img{display:block;width:100%;height:auto}
+@media(max-width:460px){.abiclin-gallery{grid-template-columns:1fr}.abiclin-piece{width:min(100%,16rem);justify-self:center}}
+
+/* Galerias de peças */
+.studio-case.studio-gallery-case{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:start}
+.studio-gallery-case .studio-copy{padding-top:clamp(.2rem,2vw,1rem)}
+.studio-gallery-case.studio-kairos{--gallery-accent:#713a89;--gallery-tint:#eee3f0;--gallery-line:#cdb4d5;--gallery-ink:#3e2751}
+.studio-gallery-case.studio-abiclin{--gallery-accent:#255587;--gallery-tint:#dceaf9;--gallery-line:#b5cee7;--gallery-ink:#203f64}
+.case-gallery{min-width:0;background:var(--gallery-tint);border:1px solid var(--gallery-line);border-radius:17px;padding:clamp(.65rem,2vw,1.15rem)}
+.case-gallery-header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin:0 0 .65rem;color:var(--gallery-ink);font-weight:650;font-size:.875rem}
+.case-gallery-count{font-weight:550}
+.case-gallery-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,46%);gap:.65rem;align-items:start;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:0 0 .45rem;scrollbar-color:var(--gallery-accent) transparent;scrollbar-width:thin}
+.case-gallery[data-enhanced] .case-gallery-track{scrollbar-width:none}
+.case-gallery[data-enhanced] .case-gallery-track::-webkit-scrollbar{display:none}
+.case-gallery-track.is-scrubbing{scroll-snap-type:none}
+.case-gallery-track figure{margin:0;min-width:0;scroll-snap-align:start}
+.case-gallery-track img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:color-mix(in srgb,var(--gallery-tint),#fff 55%);border:1px solid var(--gallery-line);border-radius:10px}
+.case-gallery-track figcaption{padding:.4rem .05rem .05rem;color:var(--gallery-ink);font-size:.875rem;line-height:1.25}
+.case-gallery-slider{display:block;width:100%;margin:.25rem 0 0;padding:0;height:30px;accent-color:var(--gallery-accent);cursor:ew-resize}
+.case-gallery-slider[hidden]{display:none}
+.case-gallery-slider:focus-visible,.case-gallery-track:focus-visible{outline:2px solid var(--gallery-accent);outline-offset:3px;border-radius:3px}
+.abiclin-id{display:flex;align-items:center;gap:.55rem;margin:1.1rem 0 0;flex-wrap:wrap}
+.abiclin-id img{display:block;width:2.45rem;height:2.45rem;border-radius:50%}
+.abiclin-id img:first-child{width:3.4rem;height:3.4rem}
+@media(max-width:850px){.studio-case.studio-gallery-case{grid-template-columns:1fr}}
+@media(max-width:520px){.case-gallery-track{grid-auto-columns:76%}}
+
+/* Mostruário de quadros */
+.kairos-highlights{display:flex;flex-wrap:wrap;gap:.75rem;margin:0;padding:0;list-style:none}
+.kairos-highlights li{display:grid;justify-items:center;gap:.3rem;color:#603671;font-size:.875rem}
+.kairos-highlights svg{width:2.25rem;height:2.25rem;padding:.4rem;color:#683984;background:#eadbed;border:1px solid #cfb7dc;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.case-gallery[data-stack-ready]{padding:clamp(.65rem,2vw,1.2rem);background:radial-gradient(ellipse at 50% 30%,#ffffffb0 0%,transparent 72%),var(--gallery-tint)}
+.case-gallery[data-stack-ready] .case-gallery-track{display:block;position:relative;isolation:isolate;overflow:hidden;height:clamp(235px,35vw,395px);padding:0;border-radius:12px;scroll-snap-type:none;touch-action:pan-y;cursor:grab}
+.case-gallery[data-stack-ready] .case-gallery-track.is-grabbing{cursor:grabbing}
+.case-gallery[data-stack-ready] figure{position:absolute;top:50%;left:50%;width:auto;height:87%;max-width:62%;aspect-ratio:3/4;display:block;margin:0;pointer-events:none;opacity:0;z-index:0;transform:translate(-50%,-50%) scale(.74);transition:transform .36s cubic-bezier(.24,.8,.23,1),opacity .25s ease;user-select:none}
+.case-gallery[data-stack-ready] figure img{display:block;width:100%;height:100%;object-fit:contain;border:4px solid #fff;border-radius:10px;box-shadow:0 10px 22px #28223433;-webkit-user-drag:none}
+.case-gallery[data-stack-ready] figcaption{display:none}
+.case-gallery[data-stack-ready] figure[data-slot="0"]{transform:translate(-50%,-50%) scale(1);opacity:1;z-index:4}
+.case-gallery[data-stack-ready] figure[data-slot="1"]{transform:translate(-17%,-50%) rotate(9deg) scale(.84);opacity:.74;z-index:2}
+.case-gallery[data-stack-ready] figure[data-slot="-1"]{transform:translate(-83%,-50%) rotate(-9deg) scale(.84);opacity:.74;z-index:1}
+.case-gallery[data-stack-ready] figure[data-slot="0"].stack-out-left{transform:translate(-112%,-50%) rotate(-16deg) scale(.76);opacity:.65}
+.case-gallery[data-stack-ready] figure[data-slot="0"].stack-out-right{transform:translate(12%,-50%) rotate(16deg) scale(.76);opacity:.65}
+.case-stack-controls{display:grid;grid-template-columns:2.4rem minmax(0,1fr) 2.4rem;align-items:center;gap:.55rem}
+.case-stack-controls[hidden]{display:none}
+.case-stack-controls button{height:2.4rem;border:1px solid var(--gallery-line);border-radius:50%;background:#ffffffa0;color:var(--gallery-ink);font:inherit;font-size:1.35rem;line-height:1;cursor:pointer}
+.case-stack-controls button:focus-visible{outline:2px solid var(--gallery-accent);outline-offset:2px}
+.case-stack-status{min-height:1.4em;margin:.2rem 0 .4rem;text-align:center;color:var(--gallery-ink);font-size:.875rem}
+.case-stack-status[hidden]{display:none}
+.case-stack-controls .case-gallery-slider{margin:0}
+@media(max-width:480px){.case-gallery[data-stack-ready] .case-gallery-track{height:clamp(235px,68vw,345px)}}
+@media(prefers-reduced-motion:reduce){.case-gallery[data-stack-ready] figure{transition:none}}
+
+/* Identidade Kairós: mesma escala de marca e destaques do case Abiclin. */
+.kairos-id .kairos-signature{display:grid;place-items:center;flex:none;width:3.4rem;aspect-ratio:1;border-radius:50%;background:#f9f0e4;border:1px solid #b68abf;box-shadow:0 0 0 2px #e2cde8;overflow:hidden}
+.kairos-id .kairos-signature img:first-child{width:88%;height:auto;max-width:none;border-radius:0;mix-blend-mode:multiply}
+.kairos-id .kairos-highlights{gap:.55rem}
+.kairos-id .kairos-highlights li{display:block}
+.kairos-id .kairos-highlights svg{display:block;width:2.45rem;height:2.45rem;padding:.52rem;border:1px solid #8f609f;box-shadow:0 0 0 2px #e6d4ea;background:#603274;color:#fff9ff}
+
+/* HEMPLAYER: referência histórica atrás da interface autoral. */
+.lab-case .lab-player-capture{width:min(100%,29rem)}
+.hemplayer-stage{position:relative;isolation:isolate;display:flex;justify-content:flex-end;align-items:center;padding:clamp(.5rem,1.8vw,1rem) clamp(.12rem,1.2vw,.9rem);background:none;border:0;overflow:visible}
+.lab-player-capture .hemplayer-stage .hemplayer-foreground{position:relative;z-index:2;width:70%;max-width:19.25rem;height:auto;outline:1px solid #6ad29a48;box-shadow:0 14px 32px #0009}
+.lab-player-capture .hemplayer-stage .hemplayer-retro{position:absolute;z-index:1;top:16%;left:9%;width:35%;height:auto;border-radius:3px;outline:0;opacity:.46;transform:rotate(-6deg);box-shadow:0 7px 21px #0005}
+
+
+.studio-abiclin .case-gallery[data-stack-ready] figure,.studio-abiclin .case-gallery-track img{aspect-ratio:1}
+.studio-abiclin .case-gallery[data-stack-ready] figure{height:78%;max-width:63%}
+.footer-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
+
+/* Assinatura da Kairós e artes escolhidas para o portfólio. */
+.kairos-id{gap:.7rem}
+.kairos-id .kairos-signature{width:4.1rem;background:#fcf3e9;border-color:#c29acc;box-shadow:0 0 0 1px #e4cde9}
+.kairos-id .kairos-signature img:first-child{width:96%;height:auto;margin-top:1px}
+.studio-kairos .case-gallery[data-stack-ready] figure,.studio-kairos .case-gallery-track img{aspect-ratio:1}
+.studio-kairos .case-gallery[data-stack-ready] figure{height:82%;max-width:65%}
+
+/* Tipografia da abertura e vitrine Kairós sem painel interno. */
+.hero h1 .hero-title-detail{font-size:.76em;max-width:min(100%,27ch);text-wrap:balance;line-height:1.07}
+@media(max-width:670px){.hero h1 .hero-title-detail{font-size:.82em}}
+.kairos-logo-filter{position:absolute;pointer-events:none}
+.kairos-id .kairos-signature{background:#f3e6da;border-color:#c3a1ca;box-shadow:none}
+.kairos-id .kairos-signature img:first-child{mix-blend-mode:normal;filter:url(#kairos-ink)}
+.studio-gallery-case .case-gallery,.studio-gallery-case .case-gallery[data-stack-ready]{border:0;background:none;padding:0;border-radius:0}
+.studio-gallery-case .case-stack-status.sr-only{margin:0;min-height:0}
+
+/* HEMPLAYER: título, imagem e legenda no mesmo eixo da composição. */
+.lab-case.lab-case-player{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(1.5rem,4vw,3.1rem);row-gap:1.1rem;align-items:center}
+.lab-case-player #hemplayer-title{width:clamp(8.5rem,14vw,10.4rem);margin:.5rem 0 .75rem}
+.lab-case-player .lab-case-copy .eyebrow{margin:0 0 .68rem}
+.lab-case-player .lab-player-capture{--hem-composition-offset:clamp(2.65rem,6.3vw,4.25rem);width:min(100%,26rem);justify-self:center}
+.lab-case-player .hemplayer-stage{justify-content:center;padding:0 0 0 var(--hem-composition-offset)}
+.lab-case-player .lab-player-capture .hemplayer-stage .hemplayer-foreground{width:81%;max-width:16.3rem}
+.lab-case-player .lab-player-capture .hemplayer-stage .hemplayer-retro{left:10%;top:14%;width:36%}
+.lab-case-player .lab-player-capture figcaption{padding-inline-start:var(--hem-composition-offset);margin:.65rem 0 0;text-align:center}
+@media(max-width:770px){.lab-case.lab-case-player{grid-template-columns:1fr}.lab-case-player .lab-player-capture{width:min(100%,23rem)}}
+
+/* Sky55: azul da marca e peças originais em pilha. */
+.studio-case.studio-sky55{--gallery-accent:#285a73;--gallery-tint:#deebf3;--gallery-line:#b4cbd9;--gallery-ink:#1b374e;background:#edf5f9;border-color:#c7dbe6;color:#183349}
+.studio-sky55 .studio-copy .eyebrow{color:#2e556b}
+.studio-sky55 .studio-copy h3{color:#142c45}
+.studio-sky55 .studio-copy p:not(.eyebrow){color:#344c60}
+.sky55-id{gap:.65rem}
+.sky55-id img{background:#333d5c;box-shadow:0 0 0 1px #afc4d5}
+.sky55-id img:first-child{width:clamp(4.75rem,7vw,6rem);height:auto}
+.studio-sky55 .case-gallery[data-stack-ready] figure{aspect-ratio:1;height:81%;max-width:65%}
+.studio-sky55 .case-gallery[data-stack-ready] figure img{border:2px solid #f7fbff;border-radius:9px;box-shadow:0 7px 18px #18334a29}
+.studio-sky55 h3 span{display:block;margin-top:.22em;font-size:.54em;font-weight:650;letter-spacing:-.035em;line-height:1.16}
