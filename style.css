@@ -988,14 +988,14 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .about-contact>a{width:fit-content;gap:.5rem}
 .about-contact-icon{display:block;flex:none;color:#e5be9e}
 
-/* Center the bio in its own column; the hairline separates it from identity. */
+/* Align the bio to the start of its column; the hairline separates it from identity. */
 #sobre .about-profile{--about-bio-gap:clamp(1.35rem,4.8vw,3.4rem);gap:var(--about-bio-gap);align-items:center}
-#sobre .about-copy{position:relative;justify-self:stretch;text-align:center;width:100%;max-width:none}
-#sobre .about-copy>p{max-width:54ch;margin-inline:auto;text-wrap:pretty}
+#sobre .about-copy{position:relative;justify-self:stretch;text-align:start;width:100%;max-width:none}
+#sobre .about-copy>p{max-width:54ch;margin-inline:0;text-wrap:pretty}
 #sobre .about-copy::before{content:"";position:absolute;inset-inline-start:calc(var(--about-bio-gap) * -.5);inset-block:10% 10%;width:1px;background:linear-gradient(transparent,#e5be9e66 16% 84%,transparent);pointer-events:none}
 @media(max-width:740px){
   #sobre .about-profile{--about-bio-gap:1.25rem}
-  #sobre .about-copy::before{inset-block:.0rem auto;inset-inline:calc(50% - 1rem) auto;width:2rem;height:1px;background:#e5be9e66}
+  #sobre .about-copy::before{inset-block:.0rem auto;inset-inline:0 auto;width:2rem;height:1px;background:#e5be9e66}
   #sobre .about-copy{padding-top:1rem}
 }
 
