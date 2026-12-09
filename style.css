@@ -767,3 +767,38 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .studio-sky55 .case-gallery[data-stack-ready] figure{aspect-ratio:1;height:81%;max-width:65%}
 .studio-sky55 .case-gallery[data-stack-ready] figure img{border:2px solid #f7fbff;border-radius:9px;box-shadow:0 7px 18px #18334a29}
 .studio-sky55 h3 span{display:block;margin-top:.22em;font-size:.54em;font-weight:650;letter-spacing:-.035em;line-height:1.16}
+
+/* Nomad: composição editorial, com os tons da peça em primeiro plano. */
+.studio-nomad{background:#f7f0d7;border-color:#e1cf98;color:#262016}
+.studio-nomad .studio-copy .eyebrow{color:#6c4c14}
+.studio-nomad .studio-media{width:min(100%,27rem);justify-self:end}
+@media(max-width:670px){.studio-nomad{grid-template-columns:1fr}.studio-nomad .studio-media{justify-self:start}}
+
+.campaign-group{margin-block:clamp(1.6rem,3vw,2.5rem);scroll-margin-top:1rem}
+.campaign-group-label{width:fit-content;margin:0 0 .75rem;padding:.4rem .7rem;border-radius:.4rem;background:#f7f1e6;color:#3e3326}
+.studio-case.studio-nomad{transition:background-color .48s ease,border-color .48s ease}
+.studio-case.studio-nomad[data-in-view]{background-color:#ffdf38;border-color:#b98205}
+@media(prefers-reduced-motion:reduce){.studio-case.studio-nomad{transition:none}}
+
+/* Dois cases na mesma fileira, como a dupla A5 Hub e K688 Hub. */
+.campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,1.7vw,1.1rem)}
+.campaign-grid>.studio-case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:clamp(1rem,2vw,1.6rem);margin:0;padding:clamp(1.15rem,2.7vw,2.1rem)}
+.campaign-grid .studio-copy{display:block;text-align:left}
+.campaign-grid .studio-copy .eyebrow{margin:0 0 .55rem}
+.campaign-grid .studio-copy h3{margin:0 0 .6rem;font-size:clamp(1.95rem,3vw,2.55rem)}
+.campaign-grid .studio-copy p:last-child{max-width:46ch}
+.campaign-grid .studio-pair,.campaign-grid .studio-nomad>.studio-media{align-self:center}
+.campaign-grid .studio-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}
+.campaign-grid .studio-nomad>.studio-media{width:min(100%,18rem);justify-self:center}
+@media(max-width:670px){.campaign-grid{grid-template-columns:minmax(0,1fr)}}
+
+.campaign-grid .campaign-gallery,.campaign-grid .campaign-gallery[data-stack-ready]{align-self:end;min-width:0;padding:0;border:0;border-radius:0;background:none}
+.campaign-grid .campaign-gallery[data-stack-ready] .case-gallery-track{height:clamp(230px,29vw,340px)}
+.campaign-grid .campaign-gallery[data-stack-ready] figure{aspect-ratio:1;height:82%;max-width:64%}
+.campaign-grid .campaign-gallery[data-stack-ready] figure img{border-width:2px;border-radius:9px;box-shadow:0 8px 22px #24160e29}
+.studio-murano .campaign-gallery{--gallery-accent:#8a5534;--gallery-line:#b99173;--gallery-ink:#553b2b}
+.studio-nomad .campaign-gallery{--gallery-accent:#3b2d0d;--gallery-line:#9e7d2f;--gallery-ink:#2b2414}
+.sky-night .studio-murano .campaign-gallery .case-stack-controls button{background:#eee0d1;color:#3e2920}
+@media(max-width:670px){.campaign-grid .campaign-gallery[data-stack-ready] .case-gallery-track{height:clamp(225px,66vw,340px)}}
+.campaign-grid>.studio-case>.studio-copy{justify-self:stretch;justify-items:start;text-align:left}
+.campaign-grid>.studio-case>.studio-copy :is(h3,.eyebrow,p){text-align:left;margin-inline:0;text-wrap:pretty}
