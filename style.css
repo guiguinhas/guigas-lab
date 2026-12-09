@@ -1000,13 +1000,13 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 }
 
 /* Open up the hero typography and keep the contact actions together. */
-.hero h1{letter-spacing:-.036em;word-spacing:.028em;line-height:1.08}
-.hero h1 .hero-title-detail{letter-spacing:-.025em;word-spacing:.065em;line-height:1.14;margin-top:.08em}
+.hero h1{letter-spacing:-.048em;word-spacing:0;line-height:1.08}
+.hero h1 .hero-title-detail{letter-spacing:-.039em;word-spacing:.018em;line-height:1.14;margin-top:.08em}
 #sobre .about-contact>a{min-height:36px;margin-top:0}
 #sobre .about-contact-label{margin-bottom:.18rem}
 @media(max-width:670px){
-  .hero h1{letter-spacing:-.032em}
-  .hero h1 .hero-title-detail{letter-spacing:-.014em;line-height:1.18}
+  .hero h1{letter-spacing:-.04em}
+  .hero h1 .hero-title-detail{letter-spacing:-.027em;line-height:1.18}
 }
 
 /* Two compact actions and a quieter frame around Nomad's original artwork. */
