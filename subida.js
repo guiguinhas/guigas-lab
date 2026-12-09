@@ -32,8 +32,8 @@
   let current = 0, angle = 0, orbiting = false;
   // Distance travelled, not direction: both ways around the ribbon carry you outward.
   let journey = 0, lastOrbitAngle = 0, announcedStage = '', themeMode, themeTimer;
-  const cosmicStages = ['Lua', 'Sistema Solar', 'Espaço galáctico', 'Via Láctea', 'Andrômeda', 'Além de Andrômeda'];
-  const stops = [.45, 1.45, 2.55, 3.8, 5.2];
+  const cosmicStages = ['Lua', 'Sistema Solar', 'Espaço galáctico', 'Via Láctea', 'Andrômeda', 'Quinteto de Stephan', 'Campo profundo', 'Além do campo profundo'];
+  const stops = [.45, 1.45, 2.55, 3.8, 5.2, 6.5, 7.8];
   function updateJourney(inOrbit, countTravel) {
     if (!inOrbit) { journey = 0; lastOrbitAngle = 0; return; }
     if (countTravel) journey += Math.min(.65, Math.abs(angle - lastOrbitAngle)) / turn;
@@ -116,7 +116,7 @@
     // Blend around shared waypoints so the next depth plane is already visible
     // as the nearer scene leaves. Each plane drifts through at a different speed.
     const cross = edge => ease(journey, Math.max(0, edge - .51), edge + .48);
-    const [solar, galaxy, milky, andromeda, beyond] = stops.map(cross);
+    const [solar, galaxy, milky, andromeda, quintet, deep, beyond] = stops.map(cross);
     const layerY = (center, speed) => (reduced.matches ? 0 :
       clamp((journey - center) * speed, -155, 155)) + 'px';
     const layers = {
@@ -139,12 +139,16 @@
       '--sun-x': (reduced.matches ? 72 : 55 + point.x * .055) + '%',
       '--cosmos-galaxy': galaxy * (1 - milky),
       '--cosmos-milky': milky * (1 - andromeda),
-      '--cosmos-andromeda': andromeda * (1 - beyond),
+      '--cosmos-andromeda': andromeda * (1 - quintet),
+      '--cosmos-quintet': quintet * (1 - deep),
+      '--cosmos-deep': deep * (1 - beyond),
       '--cosmos-beyond': beyond,
       '--solar-y': layerY(.92, 128),
       '--galaxy-y': layerY(2.05, 87),
       '--milky-y': layerY(3.15, 66),
       '--andromeda-y': layerY(4.45, 54),
+      '--quintet-y': layerY(5.85, 47),
+      '--deep-y': layerY(7.15, 38),
       '--earth-drift': layerY(.86, 24),
       '--jupiter-drift': layerY(.98, 48),
       '--saturn-drift': layerY(1.1, 37),
