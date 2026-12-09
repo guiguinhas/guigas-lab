@@ -163,7 +163,8 @@
     if (!matrix) return;
     const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse());
     let best = 0, nearest = Infinity;
-    if (!orbiting || pointerStart && e.target.id === 'flight-hit') {
+    const byJunction = orbiting && distance2(atOrbit(angle), loopPoints[0]) < 27 ** 2;
+    if (!orbiting || byJunction || pointerStart && e.target.id === 'flight-hit') {
       for (let i = 0; i < points.length; i++) {
         const d = distance2(pos, points[i]);
         if (d < nearest) { nearest = d; best = i; }
@@ -192,8 +193,16 @@
         const cost = d + (delta * 9) ** 2;
         if (cost < score) { score = cost; step = delta; distance = d; }
       }
+      // Exit a continuous drag only when the pointer intentionally takes the
+      // lower side of the dotted bridge, not when it crosses the infinity knot.
+      if (byJunction && q > .76 && q < .951 && nearest < 13 ** 2 && nearest + 72 < distance) {
+        velocity = 0;
+        lastSample = e.timeStamp;
+        draw(q);
+        return;
+      }
       const join = !orbiting && distance <= 23 ** 2 &&
-        (e.target.id === 'orbit-hit' || q > .97 || distance + 24 < nearest);
+        (distance + 26 < nearest || pointerStart && e.target.id === 'orbit-hit' && distance + 6 < nearest);
       if (join || orbiting && distance <= 49 ** 2) {
         const delta = Math.abs(step) > .006 ? step : 0;
         const dt = Math.max(12, e.timeStamp - lastSample);
