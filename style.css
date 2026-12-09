@@ -564,9 +564,9 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .cosmos-earth{--planet-y:var(--earth-drift,0px);left:10%;top:21%;width:clamp(58px,10vw,142px);opacity:.83}
 .cosmos-jupiter{--planet-y:var(--jupiter-drift,0px);right:10%;top:16%;width:clamp(130px,24vw,370px);opacity:.9}
 .cosmos-saturn{--planet-y:var(--saturn-drift,0px);right:26%;top:39%;width:clamp(99px,17vw,252px);opacity:.78}
-.cosmos-galaxy{--layer-y:var(--galaxy-y,0px);opacity:var(--cosmos-galaxy,0);background-image:url("cosmos-nebulosa.svg");background-size:max(100%,850px) auto;background-position:58% 15%}
-.cosmos-milky{--layer-y:var(--milky-y,0px);opacity:var(--cosmos-milky,0);background-image:url("cosmos-via-lactea.svg");background-size:max(100%,850px) auto;background-position:60% 23%}
-.cosmos-andromeda{--layer-y:var(--andromeda-y,0px);opacity:var(--cosmos-andromeda,0);background-image:url("cosmos-andromeda.svg");background-size:min(75rem,112vw) auto;background-position:78% 4%}
+.cosmos-galaxy{--layer-y:var(--galaxy-y,0px);opacity:var(--cosmos-galaxy,0);background-image:url("media/cosmos-nebulosa.svg");background-size:max(100%,850px) auto;background-position:58% 15%}
+.cosmos-milky{--layer-y:var(--milky-y,0px);opacity:var(--cosmos-milky,0);background-image:url("media/cosmos-via-lactea.svg");background-size:max(100%,850px) auto;background-position:60% 23%}
+.cosmos-andromeda{--layer-y:var(--andromeda-y,0px);opacity:var(--cosmos-andromeda,0);background-image:url("media/cosmos-andromeda.svg");background-size:min(75rem,112vw) auto;background-position:78% 4%}
 .cosmos-beyond{inset:0;transform:none;opacity:var(--cosmos-beyond,0);background:
  radial-gradient(ellipse 55% 36% at 75% 27%,rgb(101 71 132 / calc(.27 * var(--cosmos-breathe,.6))),transparent),
  radial-gradient(ellipse 57% 30% at 27% 68%,rgb(50 100 158 / calc(.27 * var(--cosmos-breathe,.6))),transparent),
@@ -1030,3 +1030,141 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 #ml-performance .studio-copy p:last-child,#ml-performance .studio-ml-usage figcaption{color:#48545f}
 #ml-performance .studio-ml-mark{background:#000;border-radius:8px}
 #ml-performance .studio-ml-usage img{border-color:#aab5bf80}
+
+/* The work itself replaces the conceptual mockup. */
+#vagalume{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(1.5rem,4vw,3.2rem);min-height:0;padding:clamp(1.45rem,5vw,3.8rem);background:#e8f1f7}
+#vagalume h3{font-size:clamp(2rem,4.4vw,3.75rem);letter-spacing:-.047em;line-height:1.04;max-width:13ch;margin:.25rem 0 .85rem}
+#vagalume .scene-copy>p:last-child{max-width:39ch;line-height:1.6}
+.vagalume-memes{display:grid;grid-template-columns:1.16fr 1fr;gap:clamp(.55rem,1.7vw,1.1rem);align-items:center;margin:0;min-width:0;padding-block:.35rem 1rem}
+.vagalume-memes img{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid #fff8;border-radius:clamp(.4rem,1.2vw,.85rem);box-shadow:0 10px 24px #23395726}
+.vagalume-memes img:first-child{transform:rotate(-2deg)}
+.vagalume-memes img:last-child{transform:translateY(.7rem) rotate(1.8deg)}
+.sky-night #vagalume{background:#172a40;color:#eef5ff}
+.sky-night #vagalume .eyebrow{color:#c1d9ee}
+@media(max-width:740px){
+ #vagalume{grid-template-columns:1fr;gap:1.2rem}
+ #vagalume h3{max-width:none}
+}
+
+/* Vagalume: green as a signature, not a background competing with the memes. */
+#vagalume,#vagalume:is(.sky-night *){background:radial-gradient(ellipse at 90% 0%,#222c18,transparent 55%),#111511;color:#f3f6ef;border:1px solid #c4f55234}
+#vagalume .vagalume-signature{display:flex;align-items:center;gap:.6rem;color:#cbff48;letter-spacing:.14em}
+.vagalume-signature img{width:1.55rem;height:1.75rem;object-fit:contain}
+#vagalume .scene-copy>p:last-child{color:#d0d9ca}
+.vagalume-memes img{border-color:#ffffff27;box-shadow:0 10px 24px #0006}
+.vagalume-partners{grid-column:1/-1;border:1px solid #c4f55223;border-radius:16px;background:#ffffff06;padding:.8rem clamp(.6rem,2vw,1.35rem) .9rem}
+.vagalume-partners h4{color:#d6e2cd;line-height:1.2;letter-spacing:.09em;text-transform:uppercase;font-size:.67rem;margin:0 0 .6rem}
+.vagalume-partners ul{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.65rem .3rem;list-style:none;padding:0;margin:0}
+.vag-partner{text-align:center;display:grid;justify-items:center;align-content:start;gap:.3rem;min-width:0;color:#e4ecdc;font-size:.66rem;line-height:1.2;text-wrap:balance}
+.vag-partner>span:first-child{display:grid;place-items:center;inline-size:2.6rem;aspect-ratio:1;overflow:hidden;border-radius:50%;background:#252d24;box-shadow:inset 0 0 0 1px #ffffff2e}
+.vag-partner img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:contain;min-width:0;min-height:0}
+.vag-partner:is(.vag-partner-baratasso,.vag-partner-avisa,.vag-partner-vakinha) img{object-fit:cover;object-position:left center}
+.vag-partner-baratasso>span:first-child{background:#f4f6f0}
+.vag-partner-descontador img,.vag-partner-descontinho img{padding:.2rem}
+@media(max-width:740px){.vagalume-partners ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* A fixed optical frame keeps every partner badge on the same centreline. */
+.vagalume-partners .vag-partner{grid-template-rows:2.6rem auto}
+.vagalume-partners .vag-partner>span:first-child{inline-size:2.6rem;block-size:2.6rem;justify-self:center}
+.vagalume-partners .vag-partner-avisa>span:first-child{background:#fff}
+.vagalume-partners .vag-partner-avisa img{object-fit:contain;object-position:center}
+.vagalume-partners .vag-partner-vakinha img{height:88%;width:88%}
+
+/* Unframed partner strip, with optically centred artwork. */
+#vagalume{row-gap:clamp(1.3rem,3.2vw,2.3rem)}
+.vagalume-partners{width:min(100%,53rem);justify-self:center;border:0;border-radius:0;background:none;padding:0;text-align:center}
+.vagalume-partners h4{margin-bottom:.8rem}
+.vagalume-partners .vag-partner>span:first-child{position:relative}
+.vag-partner-baratasso img,.vag-partner-vakinha img{position:absolute;max-width:none;object-fit:fill!important;aspect-ratio:auto;padding:0}
+.vag-partner-baratasso img{width:397.73%;height:87.5%;left:3.98%;top:6.53%}
+.vagalume-partners .vag-partner-vakinha img{width:489.51%;height:85.31%;left:9.79%;top:7.69%}
+.vag-partner-descontinho img{transform:translateX(2.5%)}
+
+/* The partner strip shares the left edge of the Vagalume signature. */
+#vagalume .vagalume-partners{width:100%;justify-self:stretch;text-align:left}
+#vagalume .vag-partner{justify-items:start;text-align:left;text-wrap:pretty}
+#vagalume .vag-partner>span:first-child{justify-self:start}
+
+/* Align the strip to the signature and centre each caption on its badge. */
+#vagalume .vagalume-partners ul{max-inline-size:53rem;gap:.9rem .32rem}
+#vagalume .vag-partner{justify-items:center;text-align:center;text-wrap:balance;grid-template-rows:2.6rem minmax(2.35em,auto);row-gap:.42rem}
+#vagalume .vag-partner>span:first-child{justify-self:center}
+#vagalume .vag-partner>span:last-child{max-inline-size:100%;font-size:.66rem;line-height:1.18;color:#d3dccd}
+@media(max-width:740px){
+ #vagalume .vagalume-partners ul{max-inline-size:26rem;gap:.7rem .35rem}
+}
+
+/* Like the infinity knob: two quiet waves around each original logo. */
+#vagalume .vagalume-partners ul{
+  inline-size:100%;
+  max-inline-size:none;
+  margin-inline:auto;
+}
+#vagalume .vag-partner{position:relative;row-gap:.65rem}
+#vagalume .vag-partner>span:first-child{
+  box-shadow:inset 0 0 0 1px #fff3,0 0 0 1px #ccff005c;
+}
+#vagalume .vag-partner::before,#vagalume .vag-partner::after{
+  content:"";
+  position:absolute;
+  inset-block-start:1px;
+  inset-inline-start:calc(50% - 1.3rem + 1px);
+  inline-size:calc(2.6rem - 2px);
+  aspect-ratio:1;
+  box-sizing:border-box;
+  border:1px solid #ccff00;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  --vag-phase:0s;
+}
+#vagalume .vag-partner:nth-child(3n+2)::before,#vagalume .vag-partner:nth-child(3n+2)::after{--vag-phase:-.36s}
+#vagalume .vag-partner:nth-child(3n)::before,#vagalume .vag-partner:nth-child(3n)::after{--vag-phase:-.72s}
+@media(prefers-reduced-motion:no-preference){
+  #vagalume .vag-partner::before{animation:orbit-ring 3.25s cubic-bezier(.18,.52,.38,1) calc(.15s + var(--vag-phase)) infinite both}
+  #vagalume .vag-partner::after{animation:orbit-ring 3.25s cubic-bezier(.18,.52,.38,1) calc(.52s + var(--vag-phase)) infinite both}
+}
+@media(max-width:740px){
+  #vagalume .vagalume-partners ul{max-inline-size:26rem}
+}
+
+/* Original transparent brand lockup; crop only canvas padding in the layout. */
+#vagalume .vagalume-logo{
+  display:block;position:relative;
+  inline-size:clamp(10.5rem,21vw,13.5rem);
+  max-inline-size:100%;aspect-ratio:1424/379;overflow:hidden;
+}
+#vagalume .vagalume-logo img{
+  position:absolute;display:block;max-width:none;
+  width:140.44944%;height:auto;left:-20.22472%;top:-127.96834%;
+}
+
+/* Dark-surface lockup and the partner rhythm from the reference. */
+#vagalume .vagalume-logo{inline-size:clamp(9.4rem,16vw,11.6rem)}
+#vagalume .vagalume-logo-filter{position:absolute;pointer-events:none}
+#vagalume .vagalume-logo img{filter:url(#vagalume-asa-clara)}
+#vagalume .vagalume-partners h4{--partner-label-drop:clamp(.45rem,1.1vw,.85rem);margin-block-start:var(--partner-label-drop);margin-block-end:calc(clamp(1.5rem,4vw,2.6rem) - var(--partner-label-drop))}
+#vagalume .vag-partner{
+  --badge-size:2.75rem;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--badge-size) minmax(2.35em,auto);
+}
+#vagalume .vag-partner>span:first-child{inline-size:var(--badge-size);block-size:var(--badge-size)}
+#vagalume .vag-partner::before,#vagalume .vag-partner::after{
+  inset-inline-start:calc(50% - var(--badge-size)/2 + 1px);
+  inline-size:calc(var(--badge-size) - 2px);
+}
+@media(min-width:741px){
+  #vagalume .vagalume-partners ul{
+    inline-size:93%;
+    grid-template-columns:repeat(8,minmax(0,4.5rem));
+    justify-content:space-between;
+    margin-inline:0 auto;
+  }
+}
+@media(max-width:740px){
+  #vagalume .vag-partner{--badge-size:2.6rem}
+}
+@media(min-width:850px){
+  #vagalume .vag-partner>span:last-child{max-inline-size:none;white-space:nowrap}
+}
