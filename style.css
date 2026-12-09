@@ -392,3 +392,18 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
  100%{opacity:0;transform:translate3d(clamp(118px,23vw,320px),clamp(60px,13vw,176px),0) rotate(29deg) scaleX(1)}
 }
 @media(prefers-reduced-motion:reduce){.sky-meteors{display:none}}
+
+/* Compose two stable lines in each block, sized against their own columns. */
+.scene-light .scene-copy,.scene-light .sample-yellow{container-type:inline-size;min-width:0}
+.scene-light .scene-copy h3{font-size:min(15.2cqw,4.2rem);line-height:1;letter-spacing:-.06em}
+.scene-light .sample-yellow strong{font-size:min(16.3cqw,4.35rem);line-height:.99}
+.scene-light .scene-copy h3 span,.scene-light .sample-yellow strong span{display:block;white-space:nowrap}
+.scene-light .sample-yellow .sample-eye{opacity:.72}
+
+/* A sparse, nearer field moves faster than the distant stars. */
+.sky-stars::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.62;background-image:radial-gradient(circle at 12% 41%,#e4f5ff 1.15px,transparent 2.3px),radial-gradient(circle at 49% 72%,#c7e5ff 1.2px,transparent 2.6px),radial-gradient(circle at 82% 19%,#eff8ff 1.1px,transparent 2.35px);background-size:700px 630px;background-position:var(--stars-x,0px) var(--stars-near-y,0px)}
+@media(prefers-reduced-motion:reduce){.sky-stars::after{background-position:0 0}}
+
+/* This chapter sits directly on the atmosphere, not on a card. */
+.sky-night .lab-origins-intro{color:#f1f6ff}
+.sky-night .lab-origins-intro>p:last-child{color:#dceaff}

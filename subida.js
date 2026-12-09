@@ -105,7 +105,8 @@
       '--stars-opacity': ease(q, .44, .93),
       '--stars-x': (q * 16 + Math.sin(skyAngle) * 10) + 'px',
       // The star texture tiles every 480px: wrapping the offset does not move the seam.
-      '--stars-y': ((q * 32 - skyAngle * 10) % 480) + 'px',
+      '--stars-y': ((q * 22 - skyAngle * 7.5) % 480) + 'px',
+      '--stars-near-y': ((q * 34 - skyAngle * 13.5) % 630) + 'px',
       '--moon-opacity': moon,
       '--moon-shift': ((1 - moon) * 125 + (1 - Math.cos(skyAngle)) * 3) + 'px',
       '--moon-orbit-x': (Math.sin(skyAngle) * 10) + 'px'
