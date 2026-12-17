@@ -1189,3 +1189,5 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 }
 
 .k688-badges{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+
+.a5-site-inline .a5-site-copy{grid-column:2/-1}
