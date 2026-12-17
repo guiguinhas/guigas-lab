@@ -129,14 +129,8 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .demo-expand img{display:block;width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:.5rem;box-shadow:0 16px 24px #05071353;transition:transform .18s ease}
 .demo-expand:hover img{transform:scale(1.025)}
 .project-keyboard{--stage:#0c0d18;--demo-ink:#f0efff;--demo-muted:#c4c5dc;--demo-border:#737399;--demo-active:#e2dcfc;--demo-active-text:#17162b;background:#141624f5;border-color:#9194bf77}
-.demo-key-product{background:radial-gradient(ellipse at 51% 63%,#362458 0%,#1a1832 37%,#0c0d18 76%);perspective:640px;overflow:hidden}
-.demo-key-product::before{content:"";position:absolute;width:87%;height:25%;bottom:20%;border-radius:50%;background:#9166e057;filter:blur(19px);pointer-events:none}
-.keyboard-spin{width:88%;aspect-ratio:1115/411;transform-style:preserve-3d;transform:rotateX(26deg) rotateY(-13deg) rotateZ(-4deg);animation:keyboard-turn 8s ease-in-out infinite;animation-play-state:paused}
-[data-running=true] .keyboard-spin{animation-play-state:running}
-.keyboard-spin::before,.keyboard-spin::after{content:"";position:absolute;inset:0;border-radius:8% / 17%;background:#191823;transform:translateZ(-11px);box-shadow:0 9px 0 #11111b,0 11px 0 #666081,0 23px 28px #020108a6}
-.keyboard-spin::after{inset:1.4%;transform:translateZ(-6px);box-shadow:0 4px 0 #262438}
-.keyboard-spin img{display:block;width:100%;height:100%;border-radius:8% / 17%;transform:translateZ(1px);object-fit:cover}
-@keyframes keyboard-turn{0%,100%{transform:rotateX(29deg) rotateY(-17deg) rotateZ(-5deg)}50%{transform:rotateX(9deg) rotateY(18deg) rotateZ(4deg)}}
+.demo-key-product{background:#060606;overflow:hidden}
+.keyboard-liquid{display:block;width:96%;height:auto;max-height:100%;object-fit:contain}
 .demo-meta{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;align-items:center;min-height:49px;color:var(--demo-muted);font-size:.77rem}
 .motion-toggle{border:0;padding:0 .35rem;color:var(--demo-ink);background:none;text-decoration:underline;text-underline-offset:.25em}
 .project-link,.project-state{font-size:.88rem;font-weight:650;justify-self:start}
@@ -235,7 +229,6 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 @media(max-width:720px){.site-feature:has(.site-feature-capture){grid-template-columns:1fr}.site-feature-capture{width:100%}}
 
 /* Only move the HUD on reveal; leave the actual controls and type still for reading. */
-[data-running=true] .keyboard-spin{will-change:transform}
 @media(prefers-reduced-motion:no-preference){
  .demo-interface:not([hidden]) .demo-expand img{animation:hud-reveal .68s cubic-bezier(.19,.75,.29,1)}
 }
