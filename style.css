@@ -128,9 +128,9 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
 .demo-expand{display:grid;place-items:center;width:100%;height:100%;min-height:0;padding:0;background:none;border:none;cursor:zoom-in}
 .demo-expand img{display:block;width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:.5rem;box-shadow:0 16px 24px #05071353;transition:transform .18s ease}
 .demo-expand:hover img{transform:scale(1.025)}
-.project-keyboard{--stage:#0c0d18;--demo-ink:#f0efff;--demo-muted:#c4c5dc;--demo-border:#737399;--demo-active:#e2dcfc;--demo-active-text:#17162b;background:#141624f5;border-color:#9194bf77}
-.demo-key-product{background:#060606;overflow:hidden}
-.keyboard-liquid{display:block;width:96%;height:auto;max-height:100%;object-fit:contain}
+.project-keyboard{--stage:transparent;--demo-ink:#f0efff;--demo-muted:#c4c5dc;--demo-border:#737399;--demo-active:#e2dcfc;--demo-active-text:#17162b;background:#141624f5;border-color:#9194bf77}
+.demo-key-product{background:transparent;overflow:hidden}
+.keyboard-liquid{clip-path:inset(3.8% 1.6% 3.6% round 3.3% / 8.5%);display:block;width:96%;height:auto;max-height:100%;object-fit:contain}
 .demo-meta{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;align-items:center;min-height:49px;color:var(--demo-muted);font-size:.77rem}
 .motion-toggle{border:0;padding:0 .35rem;color:var(--demo-ink);background:none;text-decoration:underline;text-underline-offset:.25em}
 .project-link,.project-state{font-size:.88rem;font-weight:650;justify-self:start}
@@ -1187,3 +1187,5 @@ footer{background:#f7f8faec;padding-bottom:1rem}.sky-night .hero{background:#070
   border-inline-start: 1px dotted #ccff0070;
   pointer-events: none;
 }
+
+.k688-badges{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
